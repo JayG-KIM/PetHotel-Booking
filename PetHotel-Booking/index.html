@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>펫 호텔 예약 - 구글맵 스타일</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Google Sign-In API -->
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body>
+    <!-- 헤더 -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <i class="fas fa-paw"></i>
+                    <span>펫 호텔</span>
+                </div>
+                <ul class="nav-menu">
+                    <li class="nav-item">
+                        <a href="#home" class="nav-link">홈</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#search" class="nav-link">검색</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#services" class="nav-link">서비스</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#rooms" class="nav-link">객실</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#booking" class="nav-link">예약</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#contact" class="nav-link">문의</a>
+                    </li>
+                </ul>
+                <div class="nav-auth">
+                    <div id="g_id_onload"
+                         data-client_id="YOUR_GOOGLE_CLIENT_ID"
+                         data-callback="handleCredentialResponse"
+                         data-auto_prompt="false">
+                    </div>
+                    <div id="g_id_signin" class="google-signin-btn" style="display: none;">
+                        <div class="g_id_signin"
+                             data-type="standard"
+                             data-size="large"
+                             data-theme="outline"
+                             data-text="sign_in_with"
+                             data-shape="rectangular"
+                             data-logo_alignment="left">
+                        </div>
+                    </div>
+                    <div id="user-profile" class="user-profile" style="display: none;">
+                        <div class="user-info">
+                            <img id="user-avatar" src="" alt="사용자 프로필" class="user-avatar">
+                            <span id="user-name" class="user-name"></span>
+                        </div>
+                        <button id="logout-btn" class="btn btn-secondary btn-small">로그아웃</button>
+                    </div>
+                </div>
+                <div class="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- 메인 섹션 -->
+    <main>
+        <!-- 검색 섹션 - 구글맵 스타일 -->
+        <section id="search" class="search-section">
+            <div class="search-container">
+                <h1 class="search-title">펫 호텔 찾기</h1>
+                <p class="search-subtitle">가까운 펫 호텔을 검색하고 예약하세요</p>
+                <div class="search-box">
+                    <input type="text" class="search-input" placeholder="지역, 호텔명 또는 주소를 입력하세요">
+                    <button class="search-button">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 히어로 섹션 -->
+        <section id="home" class="hero">
+            <div class="hero-content">
+                <h2 class="hero-title">당신의 반려동물을 위한<br>최고의 호텔</h2>
+                <p class="hero-subtitle">안전하고 편안한 환경에서 반려동물이 행복한 시간을 보낼 수 있습니다</p>
+                <div class="hero-buttons">
+                    <a href="#booking" class="btn btn-primary">지금 예약하기</a>
+                    <a href="#services" class="btn btn-secondary">서비스 보기</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="hero-placeholder">
+                    <i class="fas fa-dog"></i>
+                    <i class="fas fa-cat"></i>
+                </div>
+            </div>
+        </section>
+
+        <!-- 서비스 섹션 -->
+        <section id="services" class="services">
+            <div class="container">
+                <h2 class="section-title">우리의 서비스</h2>
+                <div class="services-grid">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-bed"></i>
+                        </div>
+                        <h3>프리미엄 숙박</h3>
+                        <p>넓고 쾌적한 개별 공간에서 편안하게 휴식을 취할 수 있습니다.</p>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-utensils"></i>
+                        </div>
+                        <h3>영양 만점 식사</h3>
+                        <p>반려동물의 건강을 고려한 균형 잡힌 식단을 제공합니다.</p>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-walking"></i>
+                        </div>
+                        <h3>정기 산책</h3>
+                        <p>전문 스태프와 함께하는 안전하고 즐거운 산책 서비스입니다.</p>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-heartbeat"></i>
+                        </div>
+                        <h3>건강 관리</h3>
+                        <p>24시간 모니터링과 정기적인 건강 체크를 제공합니다.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 객실 섹션 -->
+        <section id="rooms" class="rooms">
+            <div class="container">
+                <h2 class="section-title">객실 안내</h2>
+                <div class="rooms-grid">
+                    <div class="room-card">
+                        <div class="room-image">
+                            <div class="room-placeholder">
+                                <i class="fas fa-home"></i>
+                            </div>
+                        </div>
+                        <div class="room-info">
+                            <h3>스탠다드 룸</h3>
+                            <p>기본적인 편의시설을 갖춘 안전한 공간</p>
+                            <ul class="room-features">
+                                <li><i class="fas fa-check"></i> 개별 공간</li>
+                                <li><i class="fas fa-check"></i> 기본 식사</li>
+                                <li><i class="fas fa-check"></i> 정기 산책</li>
+                            </ul>
+                            <div class="room-price">
+                                <span class="price">₩30,000</span>
+                                <span class="per">/박</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="room-card">
+                        <div class="room-image">
+                            <div class="room-placeholder">
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                        <div class="room-info">
+                            <h3>프리미엄 룸</h3>
+                            <p>고급 편의시설과 특별한 서비스를 제공하는 공간</p>
+                            <ul class="room-features">
+                                <li><i class="fas fa-check"></i> 넓은 개별 공간</li>
+                                <li><i class="fas fa-check"></i> 프리미엄 식사</li>
+                                <li><i class="fas fa-check"></i> 개별 산책</li>
+                                <li><i class="fas fa-check"></i> 스파 서비스</li>
+                            </ul>
+                            <div class="room-price">
+                                <span class="price">₩50,000</span>
+                                <span class="per">/박</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="room-card">
+                        <div class="room-image">
+                            <div class="room-placeholder">
+                                <i class="fas fa-crown"></i>
+                            </div>
+                        </div>
+                        <div class="room-info">
+                            <h3>VIP 룸</h3>
+                            <p>최고급 서비스와 전용 관리자를 제공하는 럭셔리 공간</p>
+                            <ul class="room-features">
+                                <li><i class="fas fa-check"></i> 최대 넓이 공간</li>
+                                <li><i class="fas fa-check"></i> 맞춤형 식사</li>
+                                <li><i class="fas fa-check"></i> 전용 관리자</li>
+                                <li><i class="fas fa-check"></i> 모든 서비스 포함</li>
+                            </ul>
+                            <div class="room-price">
+                                <span class="price">₩80,000</span>
+                                <span class="per">/박</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 예약 섹션 -->
+        <section id="booking" class="booking">
+            <div class="container">
+                <h2 class="section-title">예약하기</h2>
+                <div class="login-required" id="login-required" style="display: none;">
+                    <div class="login-message">
+                        <i class="fas fa-lock"></i>
+                        <h3>로그인이 필요합니다</h3>
+                        <p>예약을 하려면 구글 계정으로 로그인해주세요.</p>
+                        <div id="g_id_onload_booking"
+                             data-client_id="YOUR_GOOGLE_CLIENT_ID"
+                             data-callback="handleCredentialResponse"
+                             data-auto_prompt="false">
+                        </div>
+                        <div class="g_id_signin"
+                             data-type="standard"
+                             data-size="large"
+                             data-theme="filled_blue"
+                             data-text="sign_in_with"
+                             data-shape="rectangular"
+                             data-logo_alignment="left">
+                        </div>
+                    </div>
+                </div>
+                <div class="booking-container" id="booking-container">
+                    <div class="booking-form">
+                        <form id="bookingForm">
+                            <div class="form-group">
+                                <label for="petName">반려동물 이름</label>
+                                <input type="text" id="petName" name="petName" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="petType">반려동물 종류</label>
+                                <select id="petType" name="petType" required>
+                                    <option value="">선택해주세요</option>
+                                    <option value="dog">강아지</option>
+                                    <option value="cat">고양이</option>
+                                    <option value="other">기타</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="roomType">객실 타입</label>
+                                <select id="roomType" name="roomType" required>
+                                    <option value="">선택해주세요</option>
+                                    <option value="standard">스탠다드 룸</option>
+                                    <option value="premium">프리미엄 룸</option>
+                                    <option value="vip">VIP 룸</option>
+                                </select>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="checkIn">체크인 날짜</label>
+                                    <input type="date" id="checkIn" name="checkIn" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="checkOut">체크아웃 날짜</label>
+                                    <input type="date" id="checkOut" name="checkOut" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="ownerName">보호자 이름</label>
+                                <input type="text" id="ownerName" name="ownerName" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">연락처</label>
+                                <input type="tel" id="phone" name="phone" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="specialRequests">특별 요청사항</label>
+                                <textarea id="specialRequests" name="specialRequests" rows="3"></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-full">예약 완료</button>
+                        </form>
+                    </div>
+                    <div class="booking-info">
+                        <h3>예약 안내</h3>
+                        <ul>
+                            <li>체크인: 오후 2시 ~ 오후 6시</li>
+                            <li>체크아웃: 오전 10시 ~ 오전 12시</li>
+                            <li>최소 1박 이상 예약 가능</li>
+                            <li>예약 변경은 24시간 전까지 가능</li>
+                            <li>취소는 48시간 전까지 무료</li>
+                        </ul>
+                        <div class="contact-info">
+                            <h4>문의 전화</h4>
+                            <p><i class="fas fa-phone"></i> 02-1234-5678</p>
+                            <p><i class="fas fa-envelope"></i> info@pethotel.com</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 문의 섹션 -->
+        <section id="contact" class="contact">
+            <div class="container">
+                <h2 class="section-title">문의하기</h2>
+                <div class="contact-container">
+                    <div class="contact-info">
+                        <h3>연락처 정보</h3>
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div>
+                                <h4>주소</h4>
+                                <p>서울특별시 강남구 테헤란로 123<br>펫 호텔 빌딩 5층</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <div>
+                                <h4>전화</h4>
+                                <p>02-1234-5678</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <div>
+                                <h4>이메일</h4>
+                                <p>info@pethotel.com</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-clock"></i>
+                            <div>
+                                <h4>운영시간</h4>
+                                <p>평일: 09:00 - 18:00<br>주말: 10:00 - 17:00</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="contact-form">
+                        <form id="contactForm">
+                            <div class="form-group">
+                                <label for="contactName">이름</label>
+                                <input type="text" id="contactName" name="contactName" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="contactEmail">이메일</label>
+                                <input type="email" id="contactEmail" name="contactEmail" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="contactSubject">제목</label>
+                                <input type="text" id="contactSubject" name="contactSubject" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="contactMessage">메시지</label>
+                                <textarea id="contactMessage" name="contactMessage" rows="5" required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-full">메시지 보내기</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 푸터 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <i class="fas fa-paw"></i>
+                        <span>펫 호텔</span>
+                    </div>
+                    <p>당신의 반려동물을 위한 최고의 선택</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>빠른 링크</h4>
+                    <ul>
+                        <li><a href="#home">홈</a></li>
+                        <li><a href="#search">검색</a></li>
+                        <li><a href="#services">서비스</a></li>
+                        <li><a href="#rooms">객실</a></li>
+                        <li><a href="#booking">예약</a></li>
+                        <li><a href="#contact">문의</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>서비스</h4>
+                    <ul>
+                        <li><a href="#">숙박 서비스</a></li>
+                        <li><a href="#">산책 서비스</a></li>
+                        <li><a href="#">건강 관리</a></li>
+                        <li><a href="#">맞춤 케어</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>고객 지원</h4>
+                    <ul>
+                        <li><a href="#">자주 묻는 질문</a></li>
+                        <li><a href="#">예약 가이드</a></li>
+                        <li><a href="#">이용 약관</a></li>
+                        <li><a href="#">개인정보처리방침</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 펫 호텔. 모든 권리 보유.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
